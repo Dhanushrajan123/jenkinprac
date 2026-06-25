@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        DEPLOY_DIR = "/home/ubuntu/dhanushdeployment"
-    }
+    DEPLOY_DIR = "/opt/dhanushdeployment"
+}
 
     stages {
 
