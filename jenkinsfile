@@ -15,7 +15,7 @@ pipeline {
     }
 
     environment {
-        TARGET_SERVER = 'ubuntu@13.234.204.161'
+        TARGET_SERVER = 'ubuntu@13.232.180.159'
         DEPLOY_DIR = '/home/ubuntu/dhanushdeployment'
     }
 
