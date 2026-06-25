@@ -1,92 +1,36 @@
 pipeline {
     agent any
 
-    parameters {
-        string(
-            name: 'DEPLOY_BRANCH',
-            defaultValue: '',
-            description: 'Branch name to deploy (optional)'
-        )
-        string(
-            name: 'DEPLOY_COMMIT',
-            defaultValue: '',
-            description: 'Specific commit SHA to deploy (optional)'
-        )
-    }
-
     environment {
-        TARGET_SERVER = 'ubuntu@13.232.180.159'
-        DEPLOY_DIR = '/home/ubuntu/dhanushdeployment'
+        DEPLOY_DIR = "/home/ubuntu/dhanushdeployment"
     }
 
     stages {
 
-        stage('Checkout Application Code') {
+        stage('Checkout Code') {
             steps {
-                script {
-
-                    if (params.DEPLOY_COMMIT?.trim()) {
-
-                        echo "Checking out specific commit: ${params.DEPLOY_COMMIT}"
-
-                        checkout scm
-                        sh "git checkout ${params.DEPLOY_COMMIT}"
-
-                    } else if (params.DEPLOY_BRANCH?.trim()) {
-
-                        echo "Checking out branch: ${params.DEPLOY_BRANCH}"
-
-                        checkout([
-                            $class: 'GitSCM',
-                            branches: [[name: "*/${params.DEPLOY_BRANCH}"]],
-                            userRemoteConfigs: scm.userRemoteConfigs
-                        ])
-
-                    } else {
-
-                        echo "Checking out default SCM branch"
-                        checkout scm
-
-                    }
-                }
+                git branch: 'main',
+                    url: 'https://github.com/Dhanushrajan123/jenkinprac.git'
             }
         }
 
-        stage('Syntax Validation') {
+        stage('Deploy') {
             steps {
-                sh '''
-                    echo "Skipping syntax validation"
-                '''
-            }
-        }
-
-        stage('Deploy Application Code to Server') {
-            steps {
-                script {
-
-                    sh """
-                        rsync -az --delete \
-                        -e "ssh -o StrictHostKeyChecking=no" \
-                        ./ ${TARGET_SERVER}:${DEPLOY_DIR}/
-                    """
-
-                    sh """
-                        ssh -o StrictHostKeyChecking=no ${TARGET_SERVER} '
-                            echo "Code deployed"
-                        '
-                    """
-                }
+                sh """
+                    mkdir -p ${DEPLOY_DIR}
+                    cp -r * ${DEPLOY_DIR}/
+                """
             }
         }
     }
 
     post {
         success {
-            echo "Build success"
+            echo 'Deployment Successful'
         }
 
         failure {
-            echo "Build failed"
+            echo 'Deployment Failed'
         }
     }
 }
