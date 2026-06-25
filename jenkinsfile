@@ -6,7 +6,7 @@ pipeline {
         string(name: 'DEPLOY_COMMIT', defaultValue: '', description: 'Specific commit SHA to deploy (optional)')
     }
     environment {
-        TARGET_SERVER = 'ubuntu@1.1.1.1'
+        TARGET_SERVER = 'ubuntu@13.234.204.161'
 		DEPLOY_DIR = '/home/ubuntu/dhanushdeployment'
 
     }
