@@ -7,7 +7,7 @@ pipeline {
     }
     environment {
         TARGET_SERVER = 'ubuntu@1.1.1.1'
-		DEPLOY_DIR = '/var/www/inhouse-app/test/bracdfrontend'
+		DEPLOY_DIR = '/home/ubuntu/dhanushdeployment'
 
     }
 
